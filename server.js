@@ -8,6 +8,11 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(bodyParser.json());
+
+// Container health check
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
  
 // Sample data (in-memory storage)
 let users = [];
@@ -57,6 +62,6 @@ res.status(204).send();
 });
  
 // Start the server
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
 console.log(`Server is running on http://localhost:${PORT}`);
 });

@@ -1,103 +1,48 @@
 # NodeJS Express CRUD API Sample
 
-A simple and effective CRUD API built using Node.js and Express. This project serves as a lightweight boilerplate for developers who want to create RESTful Web APIs with basic CRUD functionalities (Create, Read, Update, Delete) in Node.js using the Express framework.
-
-## Features
-
-- Lightweight and minimal setup
-- Built entirely with Node.js and Express
-- In-memory data storage (no external database required)
-- Full CRUD endpoints:
-  - `GET /api/items` – Retrieve all items
-  - `GET /api/items/:id` – Retrieve an item by ID
-  - `POST /api/items` – Create a new item
-  - `PUT /api/items/:id` – Update an existing item
-  - `DELETE /api/items/:id` – Delete an item
+A small REST API built with Node.js and Express. It keeps user records in memory, so records are lost when the server restarts.
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) v14 or higher
-- [npm](https://www.npmjs.com/) (Node package manager)
+- Node.js 24 LTS
+- npm
 
-## Getting Started
+## Run locally
 
-1. Clone this repository or [download the ZIP](https://github.com/Ryadel/NodeJS-Express-CRUD-API-Sample/archive/refs/heads/main.zip).
-
-2. Navigate to the project folder:
-
-```bash
-cd NodeJS-Express-CRUD-API-Sample
-```
-
-3. Install dependencies:
-
-```bash
-npm install
-```
-
-4. Start the server:
-
-```bash
+```sh
+npm ci
 npm start
 ```
 
-The API server will be running at:
+The server uses `PORT` when set and otherwise listens on port 3000. It binds to `0.0.0.0` so it is reachable from a container network.
 
-```
-http://localhost:3000
-```
+## Endpoints
 
-## Example Endpoints
+- `GET /health` returns `200` with `{"status":"ok"}`.
+- `GET /users` returns the in-memory user list.
+- `GET /users/:id` returns a user or `404`.
+- `POST /users` creates a user from the JSON request body and returns `201`.
+- `PUT /users/:id` updates a user or returns `404`.
+- `DELETE /users/:id` removes a user and returns `204`.
 
-You can test the API using tools like [Postman](https://www.postman.com/) or [curl](https://curl.se/).
+For example, create and retrieve a user:
 
-### Create an Item
-```http
-POST /api/items
-Content-Type: application/json
-
-{
-  "name": "My New Item"
-}
-```
-
-### Get All Items
-```http
-GET /api/items
+```sh
+curl -i -X POST http://localhost:3000/users \
+  -H 'Content-Type: application/json' \
+  -d '{"id":"1","name":"Ada"}'
+curl http://localhost:3000/users/1
 ```
 
-### Get a Specific Item
-```http
-GET /api/items/1
+## Docker
+
+```sh
+docker build -t nodejs-express-crud-api .
+docker run --rm -p 3000:3000 nodejs-express-crud-api
 ```
 
-### Update an Item
-```http
-PUT /api/items/1
-Content-Type: application/json
+The image uses `npm ci` and exposes the health endpoint at `/health`. The API uses in-memory storage and is intended as a simple sample.
 
-{
-  "name": "Updated Item"
-}
-```
+## License
 
-### Delete an Item
-```http
-DELETE /api/items/1
-```
-
-## Notes
-
-- This project uses an in-memory JavaScript array to store data. All items are lost when the server restarts.
-- The code is fully self-contained and meant for educational purposes, prototyping, and quick tests.
-- No database is required or configured.
-
-## Further Reading
-
-For a detailed explanation and walkthrough of the code, please refer to the original article published on Ryadel.com:
-
-- 📖 [Node.js and Express CRUD API Code Sample – Boilerplate and Code Explained](https://www.ryadel.com/en/node-js-express-crud-api-in-node-js-and-express-code-sample-boilerplate/)
-
-## 📄 License
-
-This project is open-source and available under the MIT License.
+MIT
